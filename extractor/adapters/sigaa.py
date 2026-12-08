@@ -57,30 +57,55 @@ def text_lines(page):
     return [re.sub(r"\s+", " ", line).strip() for line in page.split("\n") if line.strip()]
 
 
-def courses(term=""):
+def list_courses(term=""):
     page = get(opener(), BASE + "lista.jsf?nivel=G&aba=p-graduacao")
+    found = []
     for row in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", page):
         link = re.search(r'portal\.jsf\?id=(\d+)', row)
         cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"(?is)<td[^>]*>(.*?)</td>", row)]
         if link and cells and term.lower() in " ".join(cells).lower():
-            print(f"{link.group(1):>10}  {cells[0]}  ({cells[1] if len(cells) > 1 else ''})")
+            found.append({"id": link.group(1), "name": cells[0], "detail": cells[1] if len(cells) > 1 else ""})
+    return found
+
+
+def courses(term=""):
+    for c in list_courses(term):
+        print(f"{c['id']:>10}  {c['name']}  ({c['detail']})")
+
+
+def list_curricula(course_id):
+    page = get(opener(), f"{BASE}curriculo.jsf?lc=pt_BR&id={course_id}")
+    codes = []
+    for row in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", page):
+        if "Relat&oacute;rio da Estrutura Curricular" in row:
+            text = html.unescape(re.sub(r"<[^>]+>", " ", row))
+            code = (re.search(r"Detalhes da Estrutura Curricular\s+([^,\s]+)", text)
+                    or re.search(r"(?<![\d.])(\d{4}\.\d+)(?![\d])", text))
+            if code and code.group(1) not in codes:
+                codes.append(code.group(1))
+    return codes
 
 
 def report(course_id, curriculum, out):
     op = opener()
     page = get(op, f"{BASE}curriculo.jsf?lc=pt_BR&id={course_id}")
-    form, action = re.search(r'<form id="(j_id_jsp_[0-9_]+)"[^>]*action="([^"]+)"', page).groups()
     state = re.search(r'id="javax.faces.ViewState" value="([^"]+)"', page).group(1)
     # cada linha da lista tem o código da estrutura e o link "Relatório da Estrutura Curricular"
     params = None
     for row in re.findall(r"(?is)<tr[^>]*>(.*?)</tr>", page):
         if re.search(rf"(?<![\d.]){re.escape(curriculum)}(?![\d])", html.unescape(re.sub(r"<[^>]+>", " ", row))):
-            found = re.search(r"title=\"Relat&oacute;rio da Estrutura Curricular\"[^>]*jsfcljs\(document\.forms\['[^']+'\],'([^']+)'", row)
-            if found:
-                params = found.group(1).split(",")
+            link = re.search(r"title=\"Relat&oacute;rio da Estrutura Curricular\"[^>]*", row)
+            old = link and re.search(r"jsfcljs\(document\.forms\['([^']+)'\],'([^']+)'", link.group(0))
+            new = link and re.search(r"jsfcljs\(document\.getElementById\('([^']+)'\),\{([^}]*)\}", link.group(0))
+            if old:
+                form, params = old.group(1), old.group(2).split(",")
+                break
+            if new:
+                form, params = new.group(1), [x for pair in re.findall(r"'([^']*)':'([^']*)'", new.group(2)) for x in pair]
                 break
     if not params:
         sys.exit(f"estrutura {curriculum} não encontrada na lista do curso {course_id}")
+    action = re.search(rf'<form[^>]*(?:id|name)="{re.escape(form)}"[^>]*action="([^"]+)"', page).group(1)
     data = dict(zip(params[0::2], params[1::2]))
     data.update({form: form, "javax.faces.ViewState": state})
     lines = text_lines(get(op, HOST + action, data))
@@ -92,7 +117,9 @@ def report(course_id, curriculum, out):
         f"Página pública, sem login: {BASE}curriculo.jsf?lc=pt_BR&id={course_id}, depois "
         f"\"Relatório da Estrutura Curricular\" da estrutura {curriculum}. Gerado por sigaa.py.\n"
         "O relatório público não traz pré-requisitos.\n\n```\n" + "\n".join(body) + "\n```\n", encoding="utf-8")
-    print(f"{out}: {len(parse(out))} componentes")
+    count = len(parse(out))
+    print(f"{out}: {count} componentes")
+    return count
 
 
 def parse(path):
@@ -149,6 +176,8 @@ if __name__ == "__main__":
         use(institution)
     if command == "courses":
         courses(*args)
+    elif command == "curricula" and len(args) == 1:
+        print("\n".join(list_curricula(*args)))
     elif command == "report" and len(args) == 3:
         report(*args)
     elif command == "check" and len(args) == 3:
