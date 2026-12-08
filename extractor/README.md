@@ -36,3 +36,10 @@ O `report` só foi testado na UFC; nas outras, a lista de cursos funciona, e o r
 | `publish` | cria a branch e envia; o PR é aberto e aprovado pelo mantenedor |
 
 Adaptadores: SIGAA (com os pré-requisitos pela busca pública de componentes), dados abertos (CSV, CKAN) e documento (PDF do PPC, com revisão).
+
+## `.cache/`: não apague
+
+Os relatórios e os PPCs baixados ficam em `.cache/<instituição>/` (fora do git). São a matéria-prima: reprocessar
+não exige baixar de novo, e o sistema de origem pode mudar ou tirar arquivos do ar. Cuidado com `git clean -fdx`,
+que apaga tudo o que o git ignora. Faça cópia de segurança dessa pasta se for reinstalar ou clonar de novo.
+O banco do workbench (`.cache/workbench.sqlite3`) é o único arquivo que se recria sozinho.

@@ -3,7 +3,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-SMALL = {"a", "à", "ao", "aos", "as", "com", "da", "das", "de", "do", "dos", "e", "em", "na", "nas", "no", "nos",
+SMALL = {"a", "à", "às", "ao", "aos", "as", "com", "da", "das", "de", "do", "dos", "e", "em", "na", "nas", "no", "nos",
          "o", "os", "para", "por"}
 ROMAN = re.compile(r"^(I|II|III|IV|V|VI|VII|VIII|IX|X)$")
 DEGREES = {"BACHARELADO": "BACHELOR", "LICENCIATURA": "LICENTIATE", "TECNOLÓGICO": "TECHNOLOGIST"}
@@ -47,7 +47,8 @@ def read_header(text):
         value, i = after(label, start)
         return int(value.rstrip(",")), i
 
-    name, city, modality, shift, degree = [p.strip() for p in after("Matriz Curricular:")[0].split(" - ")]
+    parts = [p.strip() for p in after("Matriz Curricular:")[0].split(" - ")]
+    name, city, modality, shift, degree = parts[0], parts[1], parts[2], parts[-2], parts[-1]
     _, prazos = after("Prazos em Períodos Letivo:")
     return dict(
         code=after("Código:")[0], name=name, city=city,
@@ -73,6 +74,8 @@ def build(repo, institution, header, items, url, collected_at, current):
     if not campus:
         errors.append(f"nenhum campus único em {header['city']} no campuses.csv; cadastre o campus antes")
     course = next((c for c in rows(base / "courses.csv") if c["slug"] == slug), None)
+    if campus and not course:
+        warnings.append(f"campus {campus} deduzido pela cidade ({header['city']}); o relatório não diz o campus, confira")
     if course and campus and course["campus"] != campus:
         errors.append(f"o slug {slug} já é de um curso de outro campus ({course['campus']})")
     cdir = base / "courses" / slug

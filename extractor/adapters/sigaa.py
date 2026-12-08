@@ -73,6 +73,18 @@ def courses(term=""):
         print(f"{c['id']:>10}  {c['name']}  ({c['detail']})")
 
 
+def ppc(course_id, out):
+    page = get(opener(), f"{BASE}ppp.jsf?lc=pt_BR&id={course_id}")
+    link = re.search(r'class="download"\s+href="([^"]+)"', page)
+    if not link:
+        return False
+    url = HOST + re.sub(r"\s+", "", html.unescape(link.group(1)))
+    request = urllib.request.Request(url, headers={"User-Agent": "dados-curriculares extractor"})
+    with urllib.request.urlopen(request, timeout=120) as response:
+        Path(out).write_bytes(response.read())
+    return True
+
+
 def list_curricula(course_id):
     page = get(opener(), f"{BASE}curriculo.jsf?lc=pt_BR&id={course_id}")
     codes = []
@@ -176,6 +188,8 @@ if __name__ == "__main__":
         use(institution)
     if command == "courses":
         courses(*args)
+    elif command == "ppc" and len(args) == 2:
+        print("baixado" if ppc(*args) else "o curso não tem PPC no SIGAA")
     elif command == "curricula" and len(args) == 1:
         print("\n".join(list_curricula(*args)))
     elif command == "report" and len(args) == 3:

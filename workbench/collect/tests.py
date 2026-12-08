@@ -72,11 +72,18 @@ class ExportTest(SimpleTestCase):
         self.assertEqual((h["total_min_hours"], h["elective_min_hours"]), (3600, 240))
         self.assertEqual((h["min_semesters"], h["standard_semesters"], h["max_semesters"]), (10, 10, 15))
 
+    def test_read_header_with_qualification_in_matrix_line(self):
+        h = export.read_header(HEADER.replace("ENGENHARIA CIVIL - FORTALEZA - Presencial - MT - BACHARELADO",
+            "CIÊNCIAS ECONÔMICAS (DIURNO) - FORTALEZA - Presencial - BACHARELADO EM CIENCIAS ECONOMICAS - MT - BACHARELADO"))
+        self.assertEqual((h["name"], h["city"], h["shift"], h["degree"]),
+                         ("CIÊNCIAS ECONÔMICAS (DIURNO)", "FORTALEZA", "FULL_TIME", "BACHELOR"))
+
     def test_title_keeps_small_words_and_roman_numerals(self):
         self.assertEqual(export.title("FUNDAMENTOS E EXPRESSÃO GRÁFICA DE PROJETOS"),
                          "Fundamentos e Expressão Gráfica de Projetos")
         self.assertEqual(export.title("MECÂNICA PARA ENGENHARIA CIVIL II"), "Mecânica para Engenharia Civil II")
         self.assertEqual(export.title("MATEMÁTICA APLICADA À ENGENHARIA"), "Matemática Aplicada à Engenharia")
+        self.assertEqual(export.title("INTRODUÇÃO ÀS CIÊNCIAS SOCIAIS"), "Introdução às Ciências Sociais")
 
     def test_classify_activities(self):
         self.assertEqual(export.classify("ESTÁGIO CURRICULAR SUPERVISIONADO"), ("ACTIVITY", "INTERNSHIP"))
@@ -96,6 +103,7 @@ class ExportTest(SimpleTestCase):
         self.assertEqual(cur["min_hours_per_term"], "")
         self.assertTrue(any("horas" in w for w in r["warnings"]))
         self.assertTrue(any("pré-requisitos" in w for w in r["warnings"]))
+        self.assertTrue(any("campus" in w for w in r["warnings"]))
 
     def test_build_flags_name_and_hours_differences_of_existing_components(self):
         items = dict(ITEMS, CD0381=dict(ITEMS["CD0381"], hours=96))
