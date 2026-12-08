@@ -21,6 +21,7 @@ data/                                 dados oficiais, tirados de fontes pública
             ├── prerequisites.csv     pré-requisitos dentro desta estrutura
             └── sources.csv           de onde veio cada parte e quando foi coletada
 curation/                             o que NÃO é oficial: montado por nós
+extractor/                            a ferramenta que coleta e valida (veja extractor/README.md)
 └── <instituição>/courses/<curso>/<estrutura>/
     ├── tracks.csv                    trilhas sugeridas a partir das optativas
     └── track-components.csv
@@ -63,6 +64,6 @@ Cada estrutura tem um `sources.csv`. Quando a fonte de uma parte não foi regist
 
 ## Licença
 
-Dados sob [CC BY 4.0](LICENSE). Cite como: "dados-curriculares (github.com/alex-candido/dados-curriculares)".
+Dados sob [CC BY 4.0](LICENSE); o código do `extractor/`, sob MIT. Cite como: "dados-curriculares (github.com/alex-candido/dados-curriculares)".
 
 Quem usa: [Integra Universidade](https://integra-universidade.vercel.app), planejador de curso.
