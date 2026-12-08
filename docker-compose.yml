@@ -3,6 +3,9 @@ name: dados-curriculares
 services:
   workbench:
     build: ./workbench
+    env_file:
+      - path: .env
+        required: false
     user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - .:/repo

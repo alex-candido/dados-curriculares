@@ -14,6 +14,10 @@ COMPONENTS = {
     "TD0919": dict(name="MATEMÁTICA APLICADA A ENGENHARIA CIVIL", term=3),
     "TB0787": dict(name="MECÂNICA PARA ENGENHARIA CIVIL I", term=3),
     "TB0789": dict(name="MECÂNICA PARA ENGENHARIA CIVIL II", term=4),
+    "AC0490": dict(name="INTRODUÇÃO À AGRONOMIA", term=1),
+    "AC0491": dict(name="AGRONOMIA APLICADA", term=2),
+    "FNA0010": dict(name="ESTATÍSTICA ECONÔMICA I", term=2),
+    "FNA0012": dict(name="ESTATÍSTICA ECONÔMICA II", term=3),
 }
 
 
@@ -35,6 +39,16 @@ class PpcTest(SimpleTestCase):
         r = ppc.extract(["4 Mecânica para Engenharia Civil II TB0789 Obrig 48 48 0 0 0 TB0787 Mecânica para Engenharia Civil I"],
                         COMPONENTS)
         self.assertEqual(r["TB0789"], {"TB0787"})
+
+    def test_row_without_nature_word(self):
+        r = ppc.extract(["AC Agronomia aplicada 4 64 30 34 0 Introdução à agronomia AC0480"], COMPONENTS)
+        self.assertEqual(r["AC0491"], {"AC0490"})
+
+    def test_old_codes_are_translated_through_the_equivalence_column(self):
+        r = ppc.extract(["EF0418 Estatística Econômica I 64 64 FNA0010",
+                         "EF0419 Estatística Econômica II 64 64 EF0418 FNA0012"], COMPONENTS)
+        self.assertEqual(r["FNA0012"], {"FNA0010"})
+        self.assertEqual(r["FNA0010"], set())
 
     def test_check_flags_cycles_and_late_prerequisites(self):
         problems = ppc.check({"CD0382": {"CD0381"}, "CD0381": {"CD0382"}}, COMPONENTS)

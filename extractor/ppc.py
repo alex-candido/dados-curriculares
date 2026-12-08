@@ -1,6 +1,7 @@
 """Pré-requisitos a partir do texto da tabela da matriz curricular de um PPC.
 
-Cada linha da tabela é reconhecida pela natureza seguida das horas ("Obrig 64 64 0 0 0"). A cadeira da linha e os
+Cada linha da tabela é reconhecida por uma sequência de números (créditos e horas): o que vem antes identifica a
+cadeira, e o que vem depois são os pré-requisitos. A cadeira da linha e os
 pré-requisitos são casados com as cadeiras do relatório do SIGAA pelo código ou, quando o PPC traz código antigo ou
 nenhum, pelo nome.
 """
@@ -8,7 +9,7 @@ import re
 import unicodedata
 
 CODE = re.compile(r"\b[A-Z]{2,4}\d{3,4}[A-Z]?\b")
-ROW = re.compile(r"^(?:\d{1,2}\s+)?(.+?)\s+(?:Obrigat\w*|Obrig\.?|Optativ\w*|Opt\.?|OB|OP)\s+(?:\d+\s+){0,6}\d+\s*(.*)$")
+ROW = re.compile(r"^(?:\d{1,2}\s+)?(.+?)\s+(?:\d{1,3}\s+){1,6}\d{1,3}\b\s*(.*)$")
 
 
 def norm(text):
@@ -25,26 +26,40 @@ def names_in(text, names):
     return found
 
 
-def prerequisites(text, own, components, names):
-    codes = {c for c in CODE.findall(text) if c in components}
+def prerequisites(text, own, components, names, alias):
+    codes = {alias.get(c, c) for c in CODE.findall(text)} & set(components)
     found = codes | set(names_in(CODE.sub(" ", text), names))
     return found - {own}
 
 
+def identify(left, rest, components, names, alias):
+    codes = [alias.get(c, c) for c in CODE.findall(left)]
+    own = next((c for c in codes if c in components), None) or next(iter(names_in(CODE.sub(" ", left), names)), None)
+    if not own:
+        own = next((c for c in reversed(CODE.findall(rest)) if c in components), None)
+    return own
+
+
 def extract(lines, components):
     names = {norm(c["name"]): code for code, c in components.items()}
-    result, current = {}, None
-    for line in lines:
-        line = line.strip()
-        row = ROW.match(line)
+    rows = [(line.strip(), ROW.match(line.strip())) for line in lines]
+    alias = {}
+    for _, row in rows:
         if row:
             left, rest = row.groups()
-            codes = [c for c in CODE.findall(left) if c in components]
-            current = codes[0] if codes else next(iter(names_in(CODE.sub(" ", left), names)), None)
+            own = identify(left, rest, components, names, {})
+            for old in CODE.findall(left):
+                if own and old not in components:
+                    alias[old] = own
+    result, current = {}, None
+    for line, row in rows:
+        if row:
+            left, rest = row.groups()
+            current = identify(left, rest, components, names, alias)
             if current:
-                result.setdefault(current, set()).update(prerequisites(rest, current, components, names))
+                result.setdefault(current, set()).update(prerequisites(rest, current, components, names, alias))
         elif current:
-            found = prerequisites(line, current, components, names)
+            found = prerequisites(line, current, components, names, alias)
             if found and len(line) < 90:
                 result[current].update(found)
             else:
