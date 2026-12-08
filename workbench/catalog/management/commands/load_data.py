@@ -35,6 +35,7 @@ class Command(BaseCommand):
                 cdir = base / "courses" / course.slug
                 for k in rows(cdir / "curricula.csv"):
                     k["current"] = k["current"].lower() == "true"
+                    k = {key: value if value != "" else None for key, value in k.items()}
                     cur = m.Curriculum.objects.create(course=course, **k)
                     kdir = cdir / cur.code
                     items = {}
