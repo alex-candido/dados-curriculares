@@ -1,0 +1,10 @@
+name: dados-curriculares
+
+services:
+  workbench:
+    build: ./workbench
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/repo
+    ports:
+      - "127.0.0.1:${WORKBENCH_PORT:-8000}:8000"
