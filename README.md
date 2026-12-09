@@ -24,10 +24,15 @@ curation/                             o que NÃO é oficial: montado por nós
 extractor/                            a ferramenta que coleta e valida (veja extractor/README.md)
 └── <instituição>/courses/<curso>/<estrutura>/
     ├── tracks.csv                    trilhas sugeridas a partir das optativas
-    └── track-components.csv
+    ├── track-components.csv
+    ├── prerequisites.csv             pré-requisitos inferidos, só quando o curso não tem fonte oficial
+    └── sources.csv                   como foram inferidos
 ```
 
 - CSV em UTF-8, separado por vírgula, com cabeçalho.
+- Pré-requisitos em `curation/` **não são oficiais**: saem dos pares das mesmas cadeiras em outros cursos da base
+  (`courses_supporting` diz em quantos) e devem ser mostrados como sugestão. São substituídos pelos de `data/`
+  quando o PPC do curso for publicado.
 - Os identificadores nunca mudam: o slug da instituição e do curso, o código da estrutura e o código da cadeira (o mesmo que a instituição usa).
 - Uma estrutura curricular nova é uma pasta nova; as antigas ficam, com `current` = `false`.
 - O pré-requisito é da cadeira **dentro da estrutura**: a mesma cadeira pode exigir coisas diferentes em cursos diferentes.
