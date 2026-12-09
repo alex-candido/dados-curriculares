@@ -35,8 +35,9 @@ class Command(BaseCommand):
         parser.add_argument("institution")
         parser.add_argument("--only", default="", help="ids do SIGAA separados por vírgula")
         parser.add_argument("--model", default="gemini-2.5-flash")
+        parser.add_argument("--full", action="store_true", help="envia o PPC inteiro em vez do recorte")
 
-    def handle(self, institution, only, model, **options):
+    def handle(self, institution, only, model, full, **options):
         key = os.environ.get("GEMINI_API_KEY")
         if not key:
             self.stderr.write("defina GEMINI_API_KEY no .env do repositório")
@@ -45,7 +46,7 @@ class Command(BaseCommand):
         out = base / "prereqs-gemini"
         out.mkdir(exist_ok=True)
         tokens_in = tokens_out = 0
-        for crop in sorted((base / "ppc-recortes").glob("*.pdf")):
+        for crop in sorted((base / ("ppc" if full else "ppc-recortes")).glob("*.pdf")):
             sigaa_id = crop.stem
             if only and sigaa_id not in only.split(","):
                 continue
