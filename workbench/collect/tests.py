@@ -60,9 +60,35 @@ class ExportTest(SimpleTestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def build(self, header=HEADER, items=ITEMS):
+    def build(self, header=HEADER, items=ITEMS, **extra):
         return export.build(self.repo, "ufc", export.read_header(header), items,
-                            "https://si3.ufc.br/x?id=657474", "2026-12-08", current=True)
+                            "https://si3.ufc.br/x?id=657474", "2026-12-08", current=True, **extra)
+
+    PREREQ_SOURCE = dict(scope="prerequisites", description="PPC do curso (SIGAA)", url="https://si3.ufc.br/ppc",
+                         collected_at="2026-12-08", notes="Extraídos pelo Gemini")
+
+    def test_given_campus_is_used_without_warning(self):
+        r = self.build(header=HEADER.replace("FORTALEZA", "RUSSAS"), campus="pici")
+        self.assertEqual((r["errors"], r["campus"]), ([], "pici"))
+        self.assertFalse(any("campus" in w for w in r["warnings"]))
+
+    def test_write_with_prerequisites(self):
+        r = self.build(prerequisites=[("TL0017", "CD0381")], prereq_source=self.PREREQ_SOURCE)
+        self.assertFalse(any("pré-requisitos" in w for w in r["warnings"]))
+        export.write(self.repo, "ufc", r)
+        kdir = self.repo / "data" / "ufc" / "courses" / "engenharia-civil" / "2023.1"
+        self.assertEqual(read_csv(kdir / "prerequisites.csv"), [{"component_code": "TL0017", "prerequisite_code": "CD0381"}])
+        self.assertEqual(read_csv(kdir / "sources.csv")[1]["notes"], "Extraídos pelo Gemini")
+
+    def test_add_prerequisites_to_existing_structure_without_them(self):
+        export.write(self.repo, "ufc", self.build())
+        self.assertTrue(export.add_prerequisites(self.repo, "ufc", "engenharia-civil", "2023.1",
+                                                 [("TL0017", "CD0381")], self.PREREQ_SOURCE))
+        kdir = self.repo / "data" / "ufc" / "courses" / "engenharia-civil" / "2023.1"
+        self.assertEqual(len(read_csv(kdir / "prerequisites.csv")), 1)
+        self.assertEqual([s["notes"] for s in read_csv(kdir / "sources.csv")][1], "Extraídos pelo Gemini")
+        self.assertFalse(export.add_prerequisites(self.repo, "ufc", "engenharia-civil", "2023.1",
+                                                  [("TL0017", "CD0381")], self.PREREQ_SOURCE))
 
     def test_read_header(self):
         h = export.read_header(HEADER)

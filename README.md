@@ -2,7 +2,7 @@
 
 Base aberta de estruturas curriculares de cursos de graduação no Brasil: instituições, cursos, cadeiras, pré-requisitos e equivalências, com a fonte de cada informação.
 
-Hoje: **UFC**, 4 cursos de engenharia do Campus do Pici (Computação 2024.1, Elétrica 2023.1, Telecomunicações 2024.1 e Civil 2023.1).
+Hoje: **UFC**, 46 cursos de graduação: todas as engenharias (Fortaleza, Crateús, Quixadá, Russas e Sobral) e os cursos mais procurados de Fortaleza, com pré-requisitos.
 
 ## Organização
 

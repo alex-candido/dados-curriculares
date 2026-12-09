@@ -65,16 +65,19 @@ def rows(path):
         return list(csv.DictReader(f))
 
 
-def build(repo, institution, header, items, url, collected_at, current):
+def build(repo, institution, header, items, url, collected_at, current, campus=None, prerequisites=None,
+          prereq_source=None):
     base = Path(repo) / "data" / institution
     errors, warnings = [], []
     slug = slugify(header["name"])
-    campuses = [c["slug"] for c in rows(base / "campuses.csv") if plain(c["city"]) == plain(header["city"])]
-    campus = campuses[0] if len(campuses) == 1 else ""
+    given = bool(campus)
+    if not given:
+        campuses = [c["slug"] for c in rows(base / "campuses.csv") if plain(c["city"]) == plain(header["city"])]
+        campus = campuses[0] if len(campuses) == 1 else ""
     if not campus:
         errors.append(f"nenhum campus único em {header['city']} no campuses.csv; cadastre o campus antes")
     course = next((c for c in rows(base / "courses.csv") if c["slug"] == slug), None)
-    if campus and not course:
+    if campus and not course and not given:
         warnings.append(f"campus {campus} deduzido pela cidade ({header['city']}); o relatório não diz o campus, confira")
     if course and campus and course["campus"] != campus:
         errors.append(f"o slug {slug} já é de um curso de outro campus ({course['campus']})")
@@ -114,7 +117,8 @@ def build(repo, institution, header, items, url, collected_at, current):
     if total != header["total_min_hours"]:
         warnings.append(f"horas não fecham: {mandatory} + {header['elective_min_hours']} + {activity} = {total}, "
                         f"o relatório diz {header['total_min_hours']}")
-    warnings.append("pré-requisitos: o relatório não traz; adicione pelo PPC do curso")
+    if not prerequisites:
+        warnings.append("pré-requisitos: o relatório não traz; adicione pelo PPC do curso")
     warnings.append("carga horária mínima e máxima por semestre: o relatório não traz; ficam em branco")
 
     return dict(
@@ -123,8 +127,10 @@ def build(repo, institution, header, items, url, collected_at, current):
         course=None if course else dict(campus=campus, slug=slug, name=title(header["name"]), degree=header["degree"],
                                         modality=header["modality"], shift=header["shift"]),
         items=[dict(component_code=code, nature=i["nature"], suggested_term=i["term"] or "") for code, i in items.items()],
+        prerequisites=[dict(component_code=a, prerequisite_code=b) for a, b in sorted(prerequisites or [])],
         sources=[dict(scope="components", description="Relatório da Estrutura Curricular (SIGAA)", url=url,
                       collected_at=collected_at, notes="Coletado pelo workbench"),
+                 prereq_source if prerequisites else
                  dict(scope="prerequisites", description="Não coletados", url="", collected_at=collected_at,
                       notes="O relatório público não traz pré-requisitos; adicionar pelo PPC do curso")])
 
@@ -150,5 +156,17 @@ def write(repo, institution, result):
         append(base / "courses.csv", ["campus", "slug", "name", "degree", "modality", "shift"], [result["course"]])
     append(cdir / "curricula.csv", CURRICULA, [result["curriculum"]])
     append(kdir / "components.csv", ["component_code", "nature", "suggested_term"], result["items"])
-    append(kdir / "prerequisites.csv", ["component_code", "prerequisite_code"], [])
+    append(kdir / "prerequisites.csv", ["component_code", "prerequisite_code"], result["prerequisites"])
     append(kdir / "sources.csv", ["scope", "description", "url", "collected_at", "notes"], result["sources"])
+
+
+def add_prerequisites(repo, institution, slug, code, pairs, source):
+    kdir = Path(repo) / "data" / institution / "courses" / slug / code
+    if rows(kdir / "prerequisites.csv") or not pairs:
+        return False
+    append(kdir / "prerequisites.csv", ["component_code", "prerequisite_code"],
+           [dict(component_code=a, prerequisite_code=b) for a, b in sorted(pairs)])
+    sources = [r for r in rows(kdir / "sources.csv") if r["scope"] != "prerequisites"] + [source]
+    (kdir / "sources.csv").unlink()
+    append(kdir / "sources.csv", ["scope", "description", "url", "collected_at", "notes"], sources)
+    return True
