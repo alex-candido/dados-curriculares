@@ -6,7 +6,7 @@ from pathlib import Path
 SMALL = {"a", "à", "às", "ao", "aos", "as", "com", "da", "das", "de", "do", "dos", "e", "em", "na", "nas", "no", "nos",
          "o", "os", "para", "por"}
 ROMAN = re.compile(r"^(I|II|III|IV|V|VI|VII|VIII|IX|X)$")
-DEGREES = {"BACHARELADO": "BACHELOR", "LICENCIATURA": "LICENTIATE", "TECNOLÓGICO": "TECHNOLOGIST"}
+DEGREES = {"BACHARELADO": "BACHELOR", "FORMAÇÃO": "BACHELOR", "LICENCIATURA": "LICENTIATE", "TECNOLÓGICO": "TECHNOLOGIST"}
 MODALITIES = {"Presencial": "IN_PERSON", "A Distância": "DISTANCE"}
 # o integra só tem quatro turnos: tarde e noite conta como noturno; manhã, tarde e noite, como integral
 SHIFTS = {"M": "MORNING", "T": "AFTERNOON", "N": "EVENING", "MT": "FULL_TIME", "I": "FULL_TIME", "TN": "EVENING",

@@ -114,6 +114,10 @@ class ExportTest(SimpleTestCase):
         h = export.read_header(HEADER.replace(" - MT - ", " - MTN - "))
         self.assertEqual(h["shift"], "FULL_TIME")
 
+    def test_read_header_maps_formacao_to_bachelor(self):
+        h = export.read_header(HEADER.replace(" - MT - BACHARELADO", " - MT - FORMAÇÃO"))
+        self.assertEqual(h["degree"], "BACHELOR")
+
     def test_title_capitalizes_word_inside_parentheses(self):
         self.assertEqual(export.title("CIÊNCIA DA COMPUTAÇÃO (CRATEÚS)"), "Ciência da Computação (Crateús)")
 
