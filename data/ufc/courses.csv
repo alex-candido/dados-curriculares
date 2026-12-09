@@ -12,53 +12,53 @@ benfica,psicologia,Psicologia,BACHELOR,IN_PERSON,FULL_TIME
 pici,engenharia-mecanica,Engenharia Mecânica,BACHELOR,IN_PERSON,FULL_TIME
 pici,engenharia-de-producao,Engenharia de Produção,BACHELOR,IN_PERSON,FULL_TIME
 pici,engenharia-quimica,Engenharia Química,BACHELOR,IN_PERSON,FULL_TIME
-pici,engenharia-de-teleinformatica-diurno,Engenharia de Teleinformática (diurno),FORMAÇÃO,IN_PERSON,FULL_TIME
-pici,engenharia-de-teleinformatica-noturno,Engenharia de Teleinformática (noturno),BACHELOR,IN_PERSON,TN
-pici,sistemas-e-midias-digitais-diurno,Sistemas e Mídias Digitais (diurno),BACHELOR,IN_PERSON,FULL_TIME
-pici,sistemas-e-midias-digitais-noturno,Sistemas e Mídias Digitais (noturno),BACHELOR,IN_PERSON,EVENING
-benfica,direito-diurno,Direito (diurno),BACHELOR,IN_PERSON,FULL_TIME
-benfica,direito-noturno,Direito (noturno),BACHELOR,IN_PERSON,EVENING
-benfica,administracao-diurno,Administração (diurno),BACHELOR,IN_PERSON,FULL_TIME
-benfica,administracao-noturno,Administração (noturno),BACHELOR,IN_PERSON,EVENING
-benfica,ciencias-contabeis-diurno,Ciências Contábeis (diurno),BACHELOR,IN_PERSON,FULL_TIME
-benfica,ciencias-contabeis-noturno,Ciências Contábeis (noturno),BACHELOR,IN_PERSON,EVENING
-benfica,ciencias-economicas-diurno,Ciências Econômicas (diurno),BACHELOR,IN_PERSON,FULL_TIME
-benfica,ciencias-economicas-noturno,Ciências Econômicas (noturno),BACHELOR,IN_PERSON,EVENING
+pici,engenharia-de-teleinformatica-diurno,Engenharia de Teleinformática (Diurno),FORMAÇÃO,IN_PERSON,FULL_TIME
+pici,engenharia-de-teleinformatica-noturno,Engenharia de Teleinformática (Noturno),BACHELOR,IN_PERSON,EVENING
+pici,sistemas-e-midias-digitais-diurno,Sistemas e Mídias Digitais (Diurno),BACHELOR,IN_PERSON,FULL_TIME
+pici,sistemas-e-midias-digitais-noturno,Sistemas e Mídias Digitais (Noturno),BACHELOR,IN_PERSON,EVENING
+benfica,direito-diurno,Direito (Diurno),BACHELOR,IN_PERSON,FULL_TIME
+benfica,direito-noturno,Direito (Noturno),BACHELOR,IN_PERSON,EVENING
+benfica,administracao-diurno,Administração (Diurno),BACHELOR,IN_PERSON,FULL_TIME
+benfica,administracao-noturno,Administração (Noturno),BACHELOR,IN_PERSON,EVENING
+benfica,ciencias-contabeis-diurno,Ciências Contábeis (Diurno),BACHELOR,IN_PERSON,FULL_TIME
+benfica,ciencias-contabeis-noturno,Ciências Contábeis (Noturno),BACHELOR,IN_PERSON,EVENING
+benfica,ciencias-economicas-diurno,Ciências Econômicas (Diurno),BACHELOR,IN_PERSON,FULL_TIME
+benfica,ciencias-economicas-noturno,Ciências Econômicas (Noturno),BACHELOR,IN_PERSON,EVENING
 benfica,arquitetura-e-urbanismo,Arquitetura e Urbanismo,BACHELOR,IN_PERSON,FULL_TIME
-pici,comunicacao-social-jornalismo,Comunicação Social - Jornalismo,BACHELOR,FORTALEZA,TN
-pici,comunicacao-social-publicidade-e-propaganda,Comunicação Social - Publicidade e Propaganda,BACHELOR,FORTALEZA,FULL_TIME
-crateus,engenharia-ambiental-crateus,Engenharia Ambiental (crateús),BACHELOR,IN_PERSON,FULL_TIME
-crateus,engenharia-ambiental-e-sanitaria-crateus,Engenharia Ambiental e Sanitária (crateús),BACHELOR,IN_PERSON,FULL_TIME
+pici,comunicacao-social-jornalismo,Comunicação Social - Jornalismo,BACHELOR,IN_PERSON,EVENING
+pici,comunicacao-social-publicidade-e-propaganda,Comunicação Social - Publicidade e Propaganda,BACHELOR,IN_PERSON,FULL_TIME
+crateus,engenharia-ambiental-crateus,Engenharia Ambiental (Crateús),BACHELOR,IN_PERSON,FULL_TIME
+crateus,engenharia-ambiental-e-sanitaria-crateus,Engenharia Ambiental e Sanitária (Crateús),BACHELOR,IN_PERSON,FULL_TIME
 pici,engenharia-ambiental-e-sanitaria,Engenharia Ambiental e Sanitária,BACHELOR,IN_PERSON,FULL_TIME
-russas,engenharia-civil-russas,Engenharia Civil (russas),BACHELOR,IN_PERSON,FULL_TIME
-crateus,engenharia-civil-crateus,Engenharia Civil (crateús),BACHELOR,IN_PERSON,FULL_TIME
+russas,engenharia-civil-russas,Engenharia Civil (Russas),BACHELOR,IN_PERSON,FULL_TIME
+crateus,engenharia-civil-crateus,Engenharia Civil (Crateús),BACHELOR,IN_PERSON,FULL_TIME
 pici,engenharia-de-alimentos,Engenharia de Alimentos,BACHELOR,IN_PERSON,FULL_TIME
-sobral,engenharia-de-computacao-sobral,Engenharia de Computação (sobral),BACHELOR,IN_PERSON,FULL_TIME
-quixada,engenharia-de-computacao-quixada,Engenharia de Computação (quixadá),BACHELOR,IN_PERSON,FULL_TIME
+sobral,engenharia-de-computacao-sobral,Engenharia de Computação (Sobral),BACHELOR,IN_PERSON,FULL_TIME
+quixada,engenharia-de-computacao-quixada,Engenharia de Computação (Quixadá),BACHELOR,IN_PERSON,FULL_TIME
 pici,engenharia-de-energias-e-meio-ambiente,Engenharia de Energias e Meio Ambiente,BACHELOR,IN_PERSON,FULL_TIME
 pici,engenharia-de-energias-renovaveis,Engenharia de Energias Renováveis,BACHELOR,IN_PERSON,FULL_TIME
-crateus,engenharia-de-minas-crateus,Engenharia de Minas (crateús),BACHELOR,IN_PERSON,FULL_TIME
+crateus,engenharia-de-minas-crateus,Engenharia de Minas (Crateús),BACHELOR,IN_PERSON,FULL_TIME
 pici,engenharia-de-pesca,Engenharia de Pesca,BACHELOR,IN_PERSON,FULL_TIME
-russas,engenharia-de-producao-russas,Engenharia de Produção (russas),BACHELOR,IN_PERSON,FULL_TIME
-pici,engenharia-de-producao-mecanica,Engenharia de Produção Mecânica,BACHELOR,IN_PERSON,TN
-russas,engenharia-de-software-russas,Engenharia de Software (russas),BACHELOR,IN_PERSON,FULL_TIME
-quixada,engenharia-de-software-quixada,Engenharia de Software (quixadá),BACHELOR,IN_PERSON,FULL_TIME
-russas,engenharia-mecanica-russas,Engenharia Mecânica (russas),BACHELOR,IN_PERSON,FULL_TIME
+russas,engenharia-de-producao-russas,Engenharia de Produção (Russas),BACHELOR,IN_PERSON,FULL_TIME
+pici,engenharia-de-producao-mecanica,Engenharia de Produção Mecânica,BACHELOR,IN_PERSON,EVENING
+russas,engenharia-de-software-russas,Engenharia de Software (Russas),BACHELOR,IN_PERSON,FULL_TIME
+quixada,engenharia-de-software-quixada,Engenharia de Software (Quixadá),BACHELOR,IN_PERSON,FULL_TIME
+russas,engenharia-mecanica-russas,Engenharia Mecânica (Russas),BACHELOR,IN_PERSON,FULL_TIME
 pici,engenharia-metalurgica,Engenharia Metalúrgica,BACHELOR,IN_PERSON,FULL_TIME
 pici,ciencia-da-computacao,Ciência da Computação,BACHELOR,IN_PERSON,FULL_TIME
-sobral,engenharia-eletrica-sobral,Engenharia Elétrica (sobral),BACHELOR,IN_PERSON,FULL_TIME
-sobral,medicina-sobral-sobral,Medicina - Sobral (sobral),BACHELOR,SOBRAL,MTN
-sobral,odontologia-sobral,Odontologia (sobral),BACHELOR,IN_PERSON,FULL_TIME
-crateus,ciencia-da-computacao-crateus,Ciência da Computação (crateús),BACHELOR,IN_PERSON,TN
-quixada,ciencia-da-computacao-quixada,Ciência da Computação (quixadá),BACHELOR,IN_PERSON,FULL_TIME
-russas,ciencia-da-computacao-russas,Ciência da Computação (russas),BACHELOR,IN_PERSON,TN
-crateus,sistemas-de-informacao-crateus,Sistemas de Informação (crateús),BACHELOR,IN_PERSON,TN
-quixada,sistemas-de-informacao-quixada,Sistemas de Informação (quixadá),BACHELOR,IN_PERSON,FULL_TIME
-quixada,redes-de-computadores-quixada,Redes de Computadores (quixadá),TECHNOLOGIST,IN_PERSON,FULL_TIME
-quixada,design-digital-quixada,Design Digital (quixadá),BACHELOR,IN_PERSON,FULL_TIME
-quixada,inteligencia-artificial-quixada,Inteligência Artificial (quixadá),BACHELOR,IN_PERSON,FULL_TIME
+sobral,engenharia-eletrica-sobral,Engenharia Elétrica (Sobral),BACHELOR,IN_PERSON,FULL_TIME
+sobral,medicina-sobral,Medicina (Sobral),BACHELOR,IN_PERSON,FULL_TIME
+sobral,odontologia-sobral,Odontologia (Sobral),BACHELOR,IN_PERSON,FULL_TIME
+crateus,ciencia-da-computacao-crateus,Ciência da Computação (Crateús),BACHELOR,IN_PERSON,EVENING
+quixada,ciencia-da-computacao-quixada,Ciência da Computação (Quixadá),BACHELOR,IN_PERSON,FULL_TIME
+russas,ciencia-da-computacao-russas,Ciência da Computação (Russas),BACHELOR,IN_PERSON,EVENING
+crateus,sistemas-de-informacao-crateus,Sistemas de Informação (Crateús),BACHELOR,IN_PERSON,EVENING
+quixada,sistemas-de-informacao-quixada,Sistemas de Informação (Quixadá),BACHELOR,IN_PERSON,FULL_TIME
+quixada,redes-de-computadores-quixada,Redes de Computadores (Quixadá),TECHNOLOGIST,IN_PERSON,FULL_TIME
+quixada,design-digital-quixada,Design Digital (Quixadá),BACHELOR,IN_PERSON,FULL_TIME
+quixada,inteligencia-artificial-quixada,Inteligência Artificial (Quixadá),BACHELOR,IN_PERSON,FULL_TIME
 pici,ciencia-de-dados,Ciência de Dados,BACHELOR,IN_PERSON,FULL_TIME
-itapaje,ciencia-de-dados-itapaje,Ciência de Dados (itapajé),TECHNOLOGIST,IN_PERSON,FULL_TIME
-itapaje,analise-e-desenvolvimento-de-sistemas-itapaje,Análise e Desenvolvimento de Sistemas (itapajé),TECHNOLOGIST,IN_PERSON,FULL_TIME
-itapaje,seguranca-da-informacao-itapaje,Segurança da Informação (itapajé),TECHNOLOGIST,IN_PERSON,FULL_TIME
-quixada,ciberseguranca-quixada,Cibersegurança (quixadá),BACHELOR,IN_PERSON,FULL_TIME
+itapaje,ciencia-de-dados-itapaje,Ciência de Dados (Itapajé),TECHNOLOGIST,IN_PERSON,FULL_TIME
+itapaje,analise-e-desenvolvimento-de-sistemas-itapaje,Análise e Desenvolvimento de Sistemas (Itapajé),TECHNOLOGIST,IN_PERSON,FULL_TIME
+itapaje,seguranca-da-informacao-itapaje,Segurança da Informação (Itapajé),TECHNOLOGIST,IN_PERSON,FULL_TIME
+quixada,ciberseguranca-quixada,Cibersegurança (Quixadá),BACHELOR,IN_PERSON,FULL_TIME

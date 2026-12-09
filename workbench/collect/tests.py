@@ -104,6 +104,19 @@ class ExportTest(SimpleTestCase):
         self.assertEqual((h["name"], h["city"], h["shift"], h["degree"]),
                          ("CIÊNCIAS ECONÔMICAS (DIURNO)", "FORTALEZA", "FULL_TIME", "BACHELOR"))
 
+    def test_read_header_with_dash_in_course_name(self):
+        h = export.read_header(HEADER.replace("ENGENHARIA CIVIL - FORTALEZA - Presencial - MT - BACHARELADO",
+            "COMUNICAÇÃO SOCIAL - JORNALISMO - FORTALEZA - Presencial - TN - BACHARELADO"))
+        self.assertEqual((h["name"], h["city"], h["modality"], h["shift"]),
+                         ("COMUNICAÇÃO SOCIAL - JORNALISMO", "FORTALEZA", "IN_PERSON", "EVENING"))
+
+    def test_read_header_maps_three_shift_course_to_full_time(self):
+        h = export.read_header(HEADER.replace(" - MT - ", " - MTN - "))
+        self.assertEqual(h["shift"], "FULL_TIME")
+
+    def test_title_capitalizes_word_inside_parentheses(self):
+        self.assertEqual(export.title("CIÊNCIA DA COMPUTAÇÃO (CRATEÚS)"), "Ciência da Computação (Crateús)")
+
     def test_title_keeps_small_words_and_roman_numerals(self):
         self.assertEqual(export.title("FUNDAMENTOS E EXPRESSÃO GRÁFICA DE PROJETOS"),
                          "Fundamentos e Expressão Gráfica de Projetos")

@@ -8,7 +8,9 @@ SMALL = {"a", "à", "às", "ao", "aos", "as", "com", "da", "das", "de", "do", "d
 ROMAN = re.compile(r"^(I|II|III|IV|V|VI|VII|VIII|IX|X)$")
 DEGREES = {"BACHARELADO": "BACHELOR", "LICENCIATURA": "LICENTIATE", "TECNOLÓGICO": "TECHNOLOGIST"}
 MODALITIES = {"Presencial": "IN_PERSON", "A Distância": "DISTANCE"}
-SHIFTS = {"M": "MORNING", "T": "AFTERNOON", "N": "EVENING", "MT": "FULL_TIME", "I": "FULL_TIME"}
+# o integra só tem quatro turnos: tarde e noite conta como noturno; manhã, tarde e noite, como integral
+SHIFTS = {"M": "MORNING", "T": "AFTERNOON", "N": "EVENING", "MT": "FULL_TIME", "I": "FULL_TIME", "TN": "EVENING",
+          "MN": "FULL_TIME", "MTN": "FULL_TIME"}
 ACTIVITIES = [("ESTÁGIO", "INTERNSHIP"), ("ATIVIDADES COMPLEMENTARES", "COMPLEMENTARY"), ("EXTENSÃO", "EXTENSION"),
               ("TRABALHO DE CONCLUSÃO", "FINAL_PROJECT"), ("PROJETO FINAL", "FINAL_PROJECT"), ("TCC", "FINAL_PROJECT")]
 CURRICULA = ["code", "current", "total_min_hours", "mandatory_hours", "elective_min_hours", "activity_hours",
@@ -25,7 +27,11 @@ def slugify(text):
 
 def title(name):
     words = name.lower().split()
-    return " ".join(w.upper() if ROMAN.match(w.upper()) else w if i and w in SMALL else w.capitalize()
+    def cap(word):
+        lead = len(word) - len(word.lstrip("(\"'"))
+        return word[:lead] + word[lead:].capitalize()
+
+    return " ".join(w.upper() if ROMAN.match(w.upper()) else w if i and w in SMALL else cap(w)
                     for i, w in enumerate(words))
 
 
@@ -48,7 +54,8 @@ def read_header(text):
         return int(value.rstrip(",")), i
 
     parts = [p.strip() for p in after("Matriz Curricular:")[0].split(" - ")]
-    name, city, modality, shift, degree = parts[0], parts[1], parts[2], parts[-2], parts[-1]
+    at = next(i for i, p in enumerate(parts) if p in MODALITIES)
+    name, city, modality, shift, degree = " - ".join(parts[:at - 1]), parts[at - 1], parts[at], parts[-2], parts[-1]
     _, prazos = after("Prazos em Períodos Letivo:")
     return dict(
         code=after("Código:")[0], name=name, city=city,
