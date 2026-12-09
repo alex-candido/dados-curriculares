@@ -62,3 +62,61 @@ itapaje,ciencia-de-dados-itapaje,Ciência de Dados (Itapajé),TECHNOLOGIST,IN_PE
 itapaje,analise-e-desenvolvimento-de-sistemas-itapaje,Análise e Desenvolvimento de Sistemas (Itapajé),TECHNOLOGIST,IN_PERSON,FULL_TIME
 itapaje,seguranca-da-informacao-itapaje,Segurança da Informação (Itapajé),TECHNOLOGIST,IN_PERSON,FULL_TIME
 quixada,ciberseguranca-quixada,Cibersegurança (Quixadá),BACHELOR,IN_PERSON,FULL_TIME
+sobral,medicina-sobral-sobral,Medicina - Sobral (Sobral),BACHELOR,IN_PERSON,FULL_TIME
+pici,biotecnologia,Biotecnologia,BACHELOR,IN_PERSON,FULL_TIME
+pici,ciencias-biologicas,Ciências Biológicas,BACHELOR,IN_PERSON,FULL_TIME
+pici,estatistica,Estatística,BACHELOR,IN_PERSON,FULL_TIME
+pici,fisica-bacharelado,Física - Bacharelado,BACHELOR,IN_PERSON,FULL_TIME
+pici,fisica-licenciatura,Física - Licenciatura,LICENTIATE,IN_PERSON,EVENING
+pici,geografia,Geografia,LICENTIATE,IN_PERSON,FULL_TIME
+pici,geologia,Geologia,BACHELOR,IN_PERSON,FULL_TIME
+pici,matematica-bacharelado,Matemática - Bacharelado,BACHELOR,IN_PERSON,FULL_TIME
+pici,matematica-licenciatura,Matemática - Licenciatura,LICENTIATE,IN_PERSON,EVENING
+pici,quimica-bacharelado,Química - Bacharelado,BACHELOR,IN_PERSON,FULL_TIME
+pici,quimica-licenciatura,Química - Licenciatura,LICENTIATE,IN_PERSON,EVENING
+pici,agronomia,Agronomia,BACHELOR,IN_PERSON,FULL_TIME
+pici,economia-ecologica,Economia Ecológica,BACHELOR,IN_PERSON,EVENING
+pici,gestao-de-politicas-publicas,Gestão de Políticas Públicas,BACHELOR,IN_PERSON,FULL_TIME
+pici,zootecnia,Zootecnia,BACHELOR,IN_PERSON,FULL_TIME
+benfica,biblioteconomia,Biblioteconomia,BACHELOR,IN_PERSON,EVENING
+benfica,ciencias-sociais-diurno,Ciências Sociais (Diurno),BACHELOR,IN_PERSON,FULL_TIME
+benfica,ciencias-sociais-noturno,Ciências Sociais (Noturno),LICENTIATE,IN_PERSON,EVENING
+benfica,historia,História,LICENTIATE,IN_PERSON,FULL_TIME
+benfica,jornalismo,Jornalismo,BACHELOR,IN_PERSON,EVENING
+benfica,letras-ingles,Letras - Inglês,LICENTIATE,IN_PERSON,EVENING
+benfica,letras-libras-bacharelado,Letras-libras Bacharelado,BACHELOR,IN_PERSON,AFTERNOON
+benfica,letras-lingua-portuguesa,Letras Língua Portuguesa,LICENTIATE,IN_PERSON,FULL_TIME
+benfica,letras-portugues-e-alemao,Letras Português e Alemão,LICENTIATE,IN_PERSON,FULL_TIME
+benfica,letras-portugues-e-espanhol,Letras Português e Espanhol,LICENTIATE,IN_PERSON,FULL_TIME
+benfica,letras-portugues-e-frances,Letras Português e Francês,LICENTIATE,IN_PERSON,FULL_TIME
+benfica,letras-portugues-e-ingles,Letras Português e Inglês,LICENTIATE,IN_PERSON,FULL_TIME
+benfica,letras-portugues-e-italiano,Letras Português e Italiano,LICENTIATE,IN_PERSON,FULL_TIME
+benfica,licenciatura-intercultural-indigena-kuaba,Licenciatura Intercultural Indígena Kuaba,LICENTIATE,IN_PERSON,FULL_TIME
+benfica,licenciatura-intercultural-indigena-pitakaja,Licenciatura Intercultural Indígena Pitakajá,LICENTIATE,IN_PERSON,FULL_TIME
+itapaje,teatro-itapaje,Teatro (Itapajé),LICENTIATE,IN_PERSON,EVENING
+sobral,ciencias-economicas-sobral,Ciências Econômicas (Sobral),BACHELOR,IN_PERSON,EVENING
+sobral,financas-sobral,Finanças (Sobral),BACHELOR,IN_PERSON,EVENING
+sobral,musica-licenciatura-sobral,Música-licenciatura (Sobral),LICENTIATE,IN_PERSON,EVENING
+sobral,psicologia-ccgpsic-sobral-sobral,Psicologia/ccgpsic - Sobral (Sobral),BACHELOR,IN_PERSON,FULL_TIME
+benfica,licenciatura-em-educacao-do-campo-parfor,Licenciatura em Educação do Campo - Parfor,LICENTIATE,IN_PERSON,FULL_TIME
+benfica,pedagogia-noturno,Pedagogia (Noturno),LICENTIATE,IN_PERSON,EVENING
+benfica,pedagogia-parfor,Pedagogia/parfor,LICENTIATE,IN_PERSON,EVENING
+benfica,ciencias-atuariais,Ciências Atuariais,BACHELOR,IN_PERSON,EVENING
+benfica,financas,Finanças,BACHELOR,IN_PERSON,AFTERNOON
+benfica,secretariado-executivo,Secretariado Executivo,BACHELOR,IN_PERSON,EVENING
+benfica,tecnologia-em-gestao-da-qualidade,Tecnologia em Gestão da Qualidade,TECHNOLOGIST,IN_PERSON,EVENING
+benfica,design,Design,BACHELOR,IN_PERSON,EVENING
+pici,cinema-e-audiovisual,Cinema e Audiovisual,BACHELOR,IN_PERSON,FULL_TIME
+pici,danca-bacharelado,Dança - Bacharelado,BACHELOR,IN_PERSON,FULL_TIME
+pici,danca-licenciatura,Dança - Licenciatura,LICENTIATE,IN_PERSON,FULL_TIME
+pici,design-moda,Design - Moda,BACHELOR,IN_PERSON,FULL_TIME
+pici,gastronomia,Gastronomia,BACHELOR,IN_PERSON,FULL_TIME
+pici,musica,Música,LICENTIATE,IN_PERSON,FULL_TIME
+pici,teatro-licenciatura,Teatro - Licenciatura,LICENTIATE,IN_PERSON,EVENING
+pici,abi-educacao-fisica,Abi - Educação Física,LICENTIATE,IN_PERSON,FULL_TIME
+pici,educacao-fisica-bacharelado-diurno,Educacao Física - Bacharelado (Diurno),BACHELOR,IN_PERSON,FULL_TIME
+pici,educacao-fisica-licenciatura-diurno,Educacao Física - Licenciatura (Diurno),LICENTIATE,IN_PERSON,FULL_TIME
+benfica,filosofia,Filosofia,BACHELOR,IN_PERSON,EVENING
+pici,pedagogia,Pedagogia,LICENTIATE,DISTANCE,FULL_TIME
+pici,ciencias-ambientais,Ciências Ambientais,BACHELOR,IN_PERSON,FULL_TIME
+pici,oceanografia,Oceanografia,BACHELOR,IN_PERSON,FULL_TIME

@@ -1,0 +1,3 @@
+scope,description,url,collected_at,notes
+components,Relatório da Estrutura Curricular (SIGAA),https://si3.ufc.br/sigaa/public/curso/curriculo.jsf?lc=pt_BR&id=657502,2026-12-08,Coletado pelo workbench
+prerequisites,Projeto Pedagógico do Curso (SIGAA),https://si3.ufc.br/sigaa/public/curso/ppp.jsf?lc=pt_BR&id=657502,2026-12-08,Extraídos do PPC pelo Gemini (gemini-3.5-flash-lite); 1 pares descartados por virem de semestre igual ou posterior

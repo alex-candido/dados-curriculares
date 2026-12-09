@@ -59,7 +59,7 @@ def read_header(text):
     _, prazos = after("Prazos em Períodos Letivo:")
     return dict(
         code=after("Código:")[0], name=name, city=city,
-        modality=MODALITIES.get(modality, modality), shift=SHIFTS.get(shift, shift), degree=DEGREES.get(degree, degree),
+        modality=MODALITIES.get(modality, modality), shift=SHIFTS.get(shift, shift), degree=DEGREES.get(degree, "LICENTIATE" if degree.startswith("LICENCIATURA") else degree),
         total_min_hours=number("TotalMínima")[0], elective_min_hours=number("Optativas Mínima")[0],
         min_semesters=number("Mínimo", prazos)[0], standard_semesters=number("Médio", prazos)[0],
         max_semesters=number("Máximo", prazos)[0])
