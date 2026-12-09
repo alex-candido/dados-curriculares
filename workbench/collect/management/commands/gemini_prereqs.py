@@ -3,6 +3,8 @@ import csv
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
 
 from django.conf import settings
@@ -66,8 +68,19 @@ class Command(BaseCommand):
                 request = urllib.request.Request(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                     data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": key})
-                with urllib.request.urlopen(request, timeout=600) as response:
-                    reply = json.load(response)
+                reply = None
+                for attempt in range(4):
+                    try:
+                        with urllib.request.urlopen(request, timeout=600) as response:
+                            reply = json.load(response)
+                        break
+                    except urllib.error.HTTPError as error:
+                        if error.code not in (429, 500, 503):
+                            raise
+                        time.sleep(30 * (attempt + 1))
+                if reply is None:
+                    self.stderr.write(f"{sigaa_id}: o Gemini não respondeu depois de 4 tentativas; rode de novo depois")
+                    continue
                 data = {"model": model, "usage": reply.get("usageMetadata", {}),
                         "items": json.loads(reply["candidates"][0]["content"]["parts"][0]["text"])}
                 target.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

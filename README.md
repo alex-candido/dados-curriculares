@@ -2,7 +2,7 @@
 
 Base aberta de estruturas curriculares de cursos de graduação no Brasil: instituições, cursos, cadeiras, pré-requisitos e equivalências, com a fonte de cada informação.
 
-Hoje: **UFC**, 46 cursos de graduação: todas as engenharias (Fortaleza, Crateús, Quixadá, Russas e Sobral) e os cursos mais procurados de Fortaleza, com pré-requisitos.
+Hoje: **UFC**, 62 cursos de graduação com pré-requisitos: todas as engenharias, Medicina, Odontologia, Computação e afins (todos os campi) e os cursos mais procurados de Fortaleza.
 
 ## Organização
 

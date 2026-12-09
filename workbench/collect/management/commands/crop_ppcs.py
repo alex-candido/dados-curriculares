@@ -51,6 +51,9 @@ class Command(BaseCommand):
                     while j < len(texts) and scores[j] >= min_score and (j == i or j not in pages):
                         pages.add(j)
                         j += 1
+            if not pages:
+                best = sorted((i for i, sc in enumerate(scores) if sc >= 3), key=lambda i: -scores[i])[:12]
+                pages = set(best)
             pages = sorted(pages)
             no_text = sum(1 for t in texts if len(t.strip()) < 50)
             status = "recortado" if pages else "sem páginas com cadeiras"
